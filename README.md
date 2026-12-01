@@ -1,6 +1,6 @@
 # SW102 Modded Firmware for Bafang Controllers
 
-Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive motors. A complete rewrite of the display's firmware - live telemetry, full assist control, lights, and a redesigned cockpit and menu, all running natively on your existing hardware. The display firmware already includes the Bluetooth connection to the **EggSPEED** Android app ([GitHub](https://github.com/moskil2/EggSPEED), [Google Play](https://play.google.com/store/apps/details?id=app.spotrobotics.eggspeed)): live data, assist level, light, Normal/Sport and controller programming from the phone. The EggSPEED version with this connection is not on Google Play yet.
+Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive motors. A complete rewrite of the display's firmware - live telemetry, full assist control, lights, and a redesigned cockpit and menu, all running natively on your existing hardware. The display firmware already includes the Bluetooth connection to the **EggSPEED** Android app ([GitHub](https://github.com/moskil2/EggSPEED), [Google Play](https://play.google.com/store/apps/details?id=app.spotrobotics.eggspeed)): live data, assist level, light, Normal/Sport and controller programming from the phone.
 
 [![Watch the demo video](https://img.youtube.com/vi/YrcN-K4wGN4/maxresdefault.jpg)](https://www.youtube.com/watch?v=YrcN-K4wGN4)
 
@@ -19,6 +19,10 @@ Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive
 <img src="screenshots/cockpit_overview.png" width="100%" alt="SW102 cockpit with every indicator explained">
 
 **User manual (PDF):** [SW102_Manual.pdf](SW102_Manual.pdf) - every screen of the display with what each value means and how each setting works, plus calibration guides and the error code list. It describes firmware 0.2.4.
+
+**SW102 + EggSPEED: how to connect** (short video):
+
+[![Watch the SW102 + EggSPEED connection video](https://img.youtube.com/vi/5AYkMf7aeTs/maxresdefault.jpg)](https://www.youtube.com/watch?v=5AYkMf7aeTs)
 
 ## Compatibility
 
