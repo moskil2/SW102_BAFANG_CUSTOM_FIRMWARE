@@ -2,7 +2,7 @@
 
 Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive motors. A complete rewrite of the display's firmware - live telemetry, full assist control, lights, and a redesigned cockpit and menu, all running natively on your existing hardware. The display firmware already includes the Bluetooth connection to the **EggSPEED** Android app ([GitHub](https://github.com/moskil2/EggSPEED), [Google Play](https://play.google.com/store/apps/details?id=app.spotrobotics.eggspeed)): live data, assist level, light, Normal/Sport and controller programming from the phone.
 
-[![Watch the demo video](https://img.youtube.com/vi/YrcN-K4wGN4/maxresdefault.jpg)](https://www.youtube.com/watch?v=YrcN-K4wGN4)
+<a href="https://www.youtube.com/watch?v=YrcN-K4wGN4"><img src="screenshots/video_demo.jpg" alt="Watch the demo video"><br>▶️ Watch demo video</a>
 
 | <img src="screenshots/boot.jpg" height="300" alt="Boot screen"> | <img src="screenshots/cockpit_a.jpg" height="300" alt="Main cockpit screen"> | <img src="screenshots/cockpit_big.jpg" height="300" alt="Cockpit, large speed"> | <img src="screenshots/data_screen.jpg" height="300" alt="Data screen"> |
 |:---:|:---:|:---:|:---:|
@@ -22,7 +22,7 @@ Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive
 
 **SW102 + EggSPEED: how to connect** (short video):
 
-[![Watch the SW102 + EggSPEED connection video](https://img.youtube.com/vi/5AYkMf7aeTs/maxresdefault.jpg)](https://www.youtube.com/watch?v=5AYkMf7aeTs)
+<a href="https://www.youtube.com/watch?v=5AYkMf7aeTs"><img src="screenshots/video_eggspeed_connect.jpg" alt="Watch the SW102 + EggSPEED connection video"><br>▶️ Watch video: connecting SW102 to EggSPEED</a>
 
 ## Connecting to EggSPEED
 
@@ -216,7 +216,7 @@ Disconnect the ST-Link, connect normal power (battery or the controller cable), 
 
 Once the bootloader is installed (first flash via ST-Link), later firmware updates can be done wirelessly - no need to open the case again.
 
-[![Watch the Bluetooth update video](https://img.youtube.com/vi/GyanRPCOuG8/maxresdefault.jpg)](https://www.youtube.com/watch?v=GyanRPCOuG8)
+<a href="https://www.youtube.com/watch?v=GyanRPCOuG8"><img src="screenshots/video_bt_update.jpg" alt="Watch the Bluetooth update video"><br>▶️ Watch video: Bluetooth update</a>
 
 ### What you need
 
