@@ -18,11 +18,19 @@ Custom firmware for the Bafang SW102 display, built for genuine Bafang mid-drive
 
 <img src="screenshots/cockpit_overview.png" width="100%" alt="SW102 cockpit with every indicator explained">
 
-**User manual (PDF):** [SW102_Manual.pdf](SW102_Manual.pdf) - every screen of the display with what each value means and how each setting works, plus calibration guides and the error code list. It describes firmware 0.2.4.
+**User manual (PDF):** [SW102_Manual.pdf](SW102_Manual.pdf) - every screen of the display with what each value means and how each setting works, plus calibration guides and the error code list. It describes firmware 0.2.4; later changes are listed in the Changelog below.
 
 **SW102 + EggSPEED: how to connect** (short video):
 
 [![Watch the SW102 + EggSPEED connection video](https://img.youtube.com/vi/5AYkMf7aeTs/maxresdefault.jpg)](https://www.youtube.com/watch?v=5AYkMf7aeTs)
+
+## Connecting to EggSPEED
+
+- Needed: SW102_BAF firmware 0.2.8 or newer on the display and EggSPEED 0.7.8 or newer on the phone ([Google Play](https://play.google.com/store/apps/details?id=app.spotrobotics.eggspeed)).
+- In EggSPEED open Settings > Connection type, choose **SW102_BT**, tap **"Search for SW102"** and pick the display from the list (it shows up as "SW102"). No pairing or PIN needed. The display can be found for 3 minutes after it is switched on.
+- Then tap Connect. The phone shows live data and can change the assist level, light and Normal/Sport (STREET/RACE with OEM).
+- Controller settings are read and written from the phone through the display; the display shows "PHONE PROGRAMMING" (and "SAVING DATA" while saving).
+- The controller type (OEM / BBS-FW) is taken from the display's "Controller" menu setting. STREET/RACE tables are set in the display's menu; the app shows them read-only.
 
 ## Compatibility
 
