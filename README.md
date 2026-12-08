@@ -295,6 +295,14 @@ Source code size (firmware application C files and headers, without the Nordic S
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+### 0.3.2 (2026-12-03)
+
+- EggSPEED connection (EggSPEED 0.8.4 or newer): the app shows ODO, TRIP, AVG and ACT Wh/km, range and average speed exactly as calculated by the display, and can show the current trip.
+- EggSPEED can import trips saved in Trip History ("Import from SW102" in the app's Trip tab). A trip is saved after Trip reset on the display.
+- Trip History: each trip now has a number (TRIP NO.) and also records battery % at start and end, min and max voltage, used Ah, average current and range at the end. In the trip details DOWN / UP scroll one row at a time; "Delete this trip" is the last row.
+- Trips saved by earlier versions are not shown after this update. ODO, TRIP and Statistics are kept.
+- After updating to 0.3.2, going back to an older version over Bluetooth is not possible (ST-Link only).
+
 ### 0.3.1 (2026-11-27)
 
 - Logbook is now a submenu: "Clear" (No / YES) deletes all entries, "Events" shows them as before. The Logbook starts empty after this update.
