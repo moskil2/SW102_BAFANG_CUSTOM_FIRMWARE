@@ -2,6 +2,12 @@
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+## 0.3.3 (2026-12-08)
+
+- PAS Popup: the full-screen assist level now shows for 1.5 seconds instead of 3 (cockpit layouts 1 and 2 with PAS Popup ON, and layout 3).
+- Fixed: walk assist stayed on when the menu was opened with DOWN still held. Walk assist now stops when you leave the cockpit screen.
+- After updating to 0.3.3, going back to an older version over Bluetooth is not possible (ST-Link only).
+
 ## 0.3.2 (2026-12-03)
 
 - EggSPEED connection (EggSPEED 0.8.4 or newer): the app shows ODO, TRIP, AVG and ACT Wh/km, range and average speed exactly as calculated by the display, and can show the current trip.
