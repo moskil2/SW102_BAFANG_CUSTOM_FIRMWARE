@@ -291,6 +291,14 @@ Source code size (firmware application C files and headers, without the Nordic S
 | v0.2.4 | about 9,300 | 67 |
 | v0.2.0 (last version built on the fork code) | about 14,000 | 71 |
 
+## Road Map
+
+| # | Feature | Progress |
+|:-:|---|---|
+| 1 | Sync of TRIP and Trip History from SW102 to EggSPEED | `███████░░░` 70% |
+| 2 | PIN code: lock access to the programming section on the display;<br>PIN to switch on the display (protects the bike from unauthorized use) | `░░░░░░░░░░` 0% |
+| 3 | Choice of the number of PAS levels in SW102 | `░░░░░░░░░░` 0% |
+
 ## Changelog
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
@@ -481,11 +489,3 @@ Version history for the `SW102_BAF_X.Y.Z` firmware.
 - Added "Dev Tomasz Pieczara" and "spotrobotics.app" to the Info menu
 - Finished the "Cockpit" menu tab (ON/OFF toggles for separators and the PAS bar)
 - PAS assist level bar changed to a bar-graph style (fills 0..active level)
-
-## Road Map
-
-1. Sync of TRIP and Trip History from SW102 to EggSPEED - status 70%
-2. PIN code - status 0%
-   - PIN to lock access to the programming section on the display
-   - PIN to switch on the display (protects the bike from unauthorized use)
-3. Choice of the number of PAS levels in SW102 - status 0%
