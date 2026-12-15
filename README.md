@@ -305,6 +305,22 @@ Source code size (firmware application C files and headers, without the Nordic S
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+### 0.3.4 (2026-12-15)
+
+- New "PAS Number" setting in the Cockpit menu (below PAS Type): 3, 5 or 9 assist levels, 9 by default. You switch through 0-3, 0-5 or 0-9 and the display sends the matching controller level: with 5 levels 0, 1, 3, 5, 7, 9, with 3 levels 0, 1, 5, 9. Changing the setting sets the assist level to 0.
+- PAS Type B (arrows) with 3 or 5 levels: the arrow row is split into 3 or 5 equal sections.
+- EggSPEED shows the level number of the display (for example 0-3 with 3 levels); a higher level chosen in the app is set to the highest one available.
+- New "SERVICE" menu (above Factory reset) with one 4-digit password for all its functions, all OFF by default:
+  - Service Password: the password is needed to open the SERVICE menu.
+  - Power ON Password: the password is asked when the display is switched on. Until it is entered, assist stays at 0 and walk assist is off.
+  - Assist LVL Password: the password is needed to open Bafang Assist Level Programming.
+  - Hide Assist LVL: Bafang Assist Level Programming is not shown in the menu.
+  - Set Password: sets a new password (the old one is not needed).
+- Password entry: UP / DOWN change the digit, M moves to the next one, M on UNLOCK (SAVE in Set Password) confirms. A password that does not match shows "Wrong PASSWORD": at switch-on the entry starts again, in the menu the display returns to the list.
+- Factory reset keeps the password and the SERVICE settings. A firmware update clears them (all OFF).
+- Fixed: after Factory reset the assist level could be raised above 9 until the display was switched off and on (the controller still got 9).
+- After updating to 0.3.4, going back to an older version over Bluetooth is not possible (ST-Link only).
+
 ### 0.3.3 (2026-12-08)
 
 - PAS Popup: the full-screen assist level now shows for 1.5 seconds instead of 3 (cockpit layouts 1 and 2 with PAS Popup ON, and layout 3).
