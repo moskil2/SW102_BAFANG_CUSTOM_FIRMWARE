@@ -2,6 +2,14 @@
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+## 0.3.5 (2026-12-16)
+
+- PAS Type A (bar-graph) with 3 or 5 levels: the segments of one level are joined into one block. 3 levels: segments 1-2, 3-5, 6-9; 5 levels: 1, 2-3, 4-5, 6-7, 8-9. A lit level is a solid block, a level not lit is one outline. 9 levels unchanged.
+- Set Password: M on SAVE now asks "SAVE PASSWORD?" with the entered number and YES / NO, NO selected first. YES saves the password. NO goes back to the first digit and keeps the digits, so they can be corrected. PWR leaves without saving.
+- SERVICE menu items renamed: "Service Password" to "SERVICE Open Password", "Assist LVL Password" to "Assist Prog. Password", "Hide Assist LVL" to "Hide Assist Prog.". What they do is unchanged.
+- Updating to 0.3.5 clears the password and the SERVICE settings (all OFF), like every firmware update.
+- After updating to 0.3.5, going back to an older version over Bluetooth is not possible (ST-Link only).
+
 ## 0.3.4 (2026-12-15)
 
 - New "PAS Number" setting in the Cockpit menu (below PAS Type): 3, 5 or 9 assist levels, 9 by default. You switch through 0-3, 0-5 or 0-9 and the display sends the matching controller level: with 5 levels 0, 1, 3, 5, 7, 9, with 3 levels 0, 1, 5, 9. Changing the setting sets the assist level to 0.
