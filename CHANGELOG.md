@@ -2,6 +2,22 @@
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+## 0.3.6 (2026-12-19)
+
+- New "Classic NORMAL/SPORT" setting in the SERVICE menu (OFF by default, OEM controllers only): switches between two ranges of the controller's assist levels, without reprogramming the controller. Hold UP + DOWN for 3 seconds to switch; N or S on the cockpit shows the active mode.
+  - 3 PAS: NORMAL uses levels 0, 1, 2, 3 and SPORT uses 0, 4, 5, 6.
+  - 5 PAS: the display shows 1-5. NORMAL uses levels 0, 1, 2, 3, 4 and SPORT uses 5, 6, 7, 8, 9. There is no PAS 0 in this mode.
+  - NORMAL/SPORT cannot be used together with USE RACE or PAS Number.
+- New "Power ON in STREET/NORMAL" setting in the SERVICE menu (OFF by default): the display always starts in STREET or NORMAL.
+- PAS Popup is now a submenu: PAS Popup YES / NO and PAS Popup Time 0.25, 0.5, 1, 1.5 or 2 seconds. The default is now YES, 1.5 s; the update switches it on once.
+- Trip reset now asks "Save TRIP and start new one" with YES / NO.
+- Factory reset now clears all values of the current trip.
+- The light setting is kept after a break in communication with the controller.
+- Speed readings above 100 km/h and current readings above 100 A are ignored.
+- New default settings: Wheel 29", PAS Type B, Capacity 700 Wh. Settings already saved on the display are kept. If you never changed anything in the menu, check the Wheel setting after the update.
+- Updating to 0.3.6 clears the password and the password settings in SERVICE (all OFF), like every firmware update.
+- After updating to 0.3.6, going back to an older version over Bluetooth is not possible (ST-Link only).
+
 ## 0.3.5 (2026-12-16)
 
 - PAS Type A (bar-graph) with 3 or 5 levels: the segments of one level are joined into one block. 3 levels: segments 1-2, 3-5, 6-9; 5 levels: 1, 2-3, 4-5, 6-7, 8-9. A lit level is a solid block, a level not lit is one outline. 9 levels unchanged.

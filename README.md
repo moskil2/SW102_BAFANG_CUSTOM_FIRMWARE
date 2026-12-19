@@ -60,6 +60,16 @@ This firmware lets you program the motor controller directly from the display. N
 
 - For each assist level PAS 0-9: **CURRENT** (current limit, in %) and **SPEED** (speed limit, in %)
 - **STREET/RACE**: a second, independent table (RACE) kept on the display. Turn it on with the "STREET/RACE" row (USE RACE). On the cockpit, hold UP + DOWN for 3 seconds to load STREET or RACE onto the controller
+- **Classic NORMAL/SPORT**: switches between two ranges of the controller's own assist levels, so nothing is written to the controller - also for controllers that cannot be programmed from the display. Turn it on in the SERVICE menu and hold UP + DOWN for 3 seconds on the cockpit to switch. It cannot be used together with STREET/RACE (USE RACE) or PAS Number
+
+| Level on the display | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| 3 PAS, NORMAL | 0 | 1 | 2 | 3 | | |
+| 3 PAS, SPORT | 0 | 4 | 5 | 6 | | |
+| 5 PAS, NORMAL | - | 0 | 1 | 2 | 3 | 4 |
+| 5 PAS, SPORT | - | 5 | 6 | 7 | 8 | 9 |
+
+The table shows the controller level used for each level on the display. With 5 PAS there is no PAS 0 on the display.
 
 ### BBS-FW (open source firmware)
 
@@ -77,7 +87,7 @@ This firmware lets you program the motor controller directly from the display. N
 
 ## Cockpit (main screen)
 
-- Top bar: battery voltage (left) and battery percentage (right); with STREET/RACE turned on, the active profile ("S" or "R") in between
+- Top bar: battery voltage (left) and battery percentage (right); with STREET/RACE turned on, the active profile ("S" or "R") in between; with Classic NORMAL/SPORT the active mode ("N" or "S")
 - Speed: large digits with one decimal, unit label (km/h or mph)
 - Power: motor power in watts, or battery current in amps with one decimal (menu Cockpit -> "Power unit")
 - Assist level: two selectable layouts (Type A/B, see Menu below) - a centered number with a 10-segment bar-graph indicator, or the number to one side with the level shown as a row of arrows; status icons (headlight, Bluetooth connection, brake) either way, replaced by an animated walk-assist icon while walk assist is held
@@ -85,30 +95,30 @@ This firmware lets you program the motor controller directly from the display. N
 - Average / current energy consumption row (Wh/km or Wh/mile)
 - Optional separator lines between rows (toggle in menu)
 - Three cockpit layouts, cycled with a short press of M: the standard layout above, a second one that merges the speed and power rows into one large whole-number speed readout, and a third "data screen" listing trip distance, average and top speed, total and moving time, maximum current and power, average consumption (Wh/km) and energy used (Wh). All of these values are remembered across power-off, like TRIP, and cleared only by "Trip reset" (consumption is the average over the trip: energy used divided by trip distance)
-- Controls: UP/DOWN short press = assist level up/down; UP long press = toggle headlight; DOWN long press (hold) = walk assist; M short press = cycle cockpit layout; M long press = open menu; UP + DOWN held together for 3 seconds = switch STREET/RACE (when turned on); with Controller = BBS-FW it switches Standard/Sport instead (the BBS-FW "Sport Button")
+- Controls: UP/DOWN short press = assist level up/down; UP long press = toggle headlight; DOWN long press (hold) = walk assist; M short press = cycle cockpit layout; M long press = open menu; UP + DOWN held together for 3 seconds = switch STREET/RACE (when turned on) or NORMAL/SPORT (when Classic NORMAL/SPORT is on); with Controller = BBS-FW it switches Standard/Sport instead (the BBS-FW "Sport Button")
 
 ## Menu
 
 - Unit switch (km/h / mph)
-- Wheel size selection
+- Wheel size selection (29" by default)
 - Speed limit (stored on the display, not sent to the controller yet)
 - Auto power off timer
 - Current calibration (adjustable display multiplier)
 - Voltage calibration (adjustable display multiplier)
 - ODO (manually set or correct the odometer)
-- Battery submenu: pack capacity (Wh) and battery percentage mode: Standard (shows the controller's own reported percentage as-is) or Precise (computes percentage locally from the display's accurately-measured voltage and user-entered max/min battery voltage, smoothed to avoid jumps under load) - for controllers whose own percentage reporting runs low
+- Battery submenu: pack capacity (Wh, 700 by default) and battery percentage mode: Standard (shows the controller's own reported percentage as-is) or Precise (computes percentage locally from the display's accurately-measured voltage and user-entered max/min battery voltage, smoothed to avoid jumps under load) - for controllers whose own percentage reporting runs low
 - Brightness submenu: manual or automatic mode; in manual mode an adjustable level with live preview (the level entry is only listed in manual mode)
-- Cockpit submenu: toggle separators, toggle the assist-level indicator ("PAS Bars"), choose the assist-level layout ("PAS Type": Type A/B), choose the number of assist levels ("PAS Number": 3, 5 or 9), show the new assist level full screen for 1.5 seconds after a change on layouts 1 and 2 ("PAS Popup", OFF by default; the data screen always does), toggle a negative/cut-out style for the assist-level digit ("PAS Negativ"), turn the whole display upside down ("Rotate Screen 180deg" - UP/DOWN are swapped to match; remembered after power-off), choose what the power row shows ("Power unit": W for watts or A for amps)
+- Cockpit submenu: toggle separators, toggle the assist-level indicator ("PAS Bars"), choose the assist-level layout ("PAS Type": Type A/B, Type B by default), choose the number of assist levels ("PAS Number": 3, 5 or 9), show the new assist level full screen after a change on layouts 1 and 2 ("PAS Popup" submenu: YES / NO, YES by default, and PAS Popup Time 0.25-2 seconds, 1.5 by default; the data screen always shows it), toggle a negative/cut-out style for the assist-level digit ("PAS Negativ"), turn the whole display upside down ("Rotate Screen 180deg" - UP/DOWN are swapped to match; remembered after power-off), choose what the power row shows ("Power unit": W for watts or A for amps)
 - Screen test (fills the display white for a dead-pixel check)
 - Controller: OEM (default) or BBS-FW - picks how Assist Level Programming talks to the controller and what UP + DOWN does on the cockpit
 - Bafang Assist Level Programming: program the controller's assist levels, see "Programming the controller from the display" above
 - Info submenu: firmware version, hardware, developer credit, website, selected controller (with the BBS-FW version)
-- Trip reset (with confirmation) and Factory reset
+- Trip reset (asks "Save TRIP and start new one", YES / NO) and Factory reset
 - Statistics (read-only): ODO, average speed, average efficiency, energy used, run time, maximum power and maximum current over the display's lifetime
 - Trip History: the last 10 trips saved by "Trip reset", newest first, with their riding time. Opens a trip with the same values as the data screen, plus trip number, battery % at start and end, min and max voltage, used Ah, average current and range at the end, and a single trip can be deleted from there. EggSPEED 0.8.4 or newer can import the saved trips
 - Active Errors: the controller's current error code with a short description, or "No Errors"
 - Logbook: why the display switched itself off (AUTO OFF with the set time, or a firmware fault), with the ODO and the time since switch-on; "Clear" deletes the entries, "Events" shows them
-- SERVICE: one 4-digit password for SERVICE Open Password (password needed to open SERVICE), Power ON Password (password asked at switch-on), Assist Prog. Password (password needed for Bafang Assist Level Programming), Hide Assist Prog. (hides the programming item) and Set Password; all OFF by default
+- SERVICE: one 4-digit password for SERVICE Open Password (password needed to open SERVICE), Power ON Password (password asked at switch-on), Assist Prog. Password (password needed for Bafang Assist Level Programming), Hide Assist Prog. (hides the programming item) and Set Password. Also Classic NORMAL/SPORT (OFF, 3 PAS or 5 PAS, see "Programming the controller from the display" above) and Power ON in STREET/NORMAL (the display always starts in STREET or NORMAL). All OFF by default
 
 ## Installing (ST-Link)
 
@@ -120,7 +130,7 @@ The simple, end-user version of the flashing procedure - tested on real hardware
 - A Windows PC
 - **OpenOCD** - download [`xpack-openocd-0.12.0-7-win32-x64.zip`](https://github.com/xpack-dev-tools/openocd-xpack/releases/download/v0.12.0-7/xpack-openocd-0.12.0-7-win32-x64.zip) and unzip it to `C:\OpenOCD`. The zip contains its own folder, so OpenOCD ends up in `C:\OpenOCD\xpack-openocd-0.12.0-7\bin`
 - The **ST-Link driver** (see step 1 below)
-- The firmware `.hex` file: `SW102_BAF_0.3.5.hex` from the [latest release](https://github.com/moskil2/SW102_BAFANG_CUSTOM_FIRMWARE/releases/latest) - download it, create the folder `C:\SW102` and move the downloaded `.hex` there
+- The firmware `.hex` file: `SW102_BAF_0.3.6.hex` from the [latest release](https://github.com/moskil2/SW102_BAFANG_CUSTOM_FIRMWARE/releases/latest) - download it, create the folder `C:\SW102` and move the downloaded `.hex` there
 
 This single `.hex` file is a complete, ready-to-flash image - it already contains the bootloader, the Nordic SoftDevice (BLE stack), and the application, merged together at build time. You don't need to download anything else from any other repository.
 
@@ -199,7 +209,7 @@ The blue tape in the photos is just there so the drill doesn't accidentally scra
    ```
 4. Run the write-and-verify command (paste it exactly, then press Enter). If you saved the `.hex` somewhere other than `C:\SW102`, change the path, and write it with `/`, not `\` (OpenOCD drops `\`, so `C:\SW102\...` would not be found):
    ```
-   openocd.exe -f interface/stlink.cfg -f target/nordic/nrf51.cfg -c "init; reset init; flash write_image C:/SW102/SW102_BAF_0.3.5.hex; verify_image C:/SW102/SW102_BAF_0.3.5.hex; reset halt; resume; shutdown"
+   openocd.exe -f interface/stlink.cfg -f target/nordic/nrf51.cfg -c "init; reset init; flash write_image C:/SW102/SW102_BAF_0.3.6.hex; verify_image C:/SW102/SW102_BAF_0.3.6.hex; reset halt; resume; shutdown"
    ```
 
 These must be two separate commands, run one after the other - see Troubleshooting below for why. If `verify_image` reports no errors, the flash succeeded.
@@ -223,7 +233,7 @@ Once the bootloader is installed (first flash via ST-Link), later firmware updat
 ### What you need
 
 - The **nRF Connect** app by Nordic Semiconductor: [Android (Google Play)](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp), [iOS (App Store)](https://apps.apple.com/app/nrf-connect-for-mobile/id1054362403)
-- The firmware update package: `SW102_BAF_FW_0.3.5.zip` from the [latest release](https://github.com/moskil2/SW102_BAFANG_CUSTOM_FIRMWARE/releases/latest) - open the link on your phone and download it there
+- The firmware update package: `SW102_BAF_FW_0.3.6.zip` from the [latest release](https://github.com/moskil2/SW102_BAFANG_CUSTOM_FIRMWARE/releases/latest) - open the link on your phone and download it there
 
 ### Before updating
 
@@ -264,7 +274,7 @@ hand-drawn fonts, used to iterate on the UI before touching C code.
 
 ## Status
 
-Firmware tested on real hardware (flashed via SWD/OpenOCD and an ST-Link V2). Current version `SW102_BAF_0.3.5`. Working on hardware: Bafang UART protocol (telemetry, lights, assist), current and voltage calibration, trip/odo with reset, km/h<->mph unit switch, cockpit layouts and data screen, power unit W/A, Assist Level Programming, STREET/RACE profiles, menu with a marker icon instead of highlight, boot screen with version number. Versioning convention: `SW102_BAF_X.Y.Z`, each version flashed to hardware is saved as its own `.hex` file (never overwritten). Builds cleanly on both toolchains (ARM and emulator). Details and history in `CHANGELOG.md`.
+Firmware tested on real hardware (flashed via SWD/OpenOCD and an ST-Link V2). Current version `SW102_BAF_0.3.6`. Working on hardware: Bafang UART protocol (telemetry, lights, assist), current and voltage calibration, trip/odo with reset, km/h<->mph unit switch, cockpit layouts and data screen, power unit W/A, Assist Level Programming, STREET/RACE profiles, Classic NORMAL/SPORT, menu with a marker icon instead of highlight, boot screen with version number. Versioning convention: `SW102_BAF_X.Y.Z`, each version flashed to hardware is saved as its own `.hex` file (never overwritten). Builds cleanly on both toolchains (ARM and emulator). Details and history in `CHANGELOG.md`.
 
 ## License and provenance
 
@@ -276,12 +286,12 @@ The full `.hex` file also contains third-party components (bootloader, Nordic So
 
 ## Resources
 
-Current build (v0.3.5) flash/RAM usage on the nRF51822:
+Current build (v0.3.6) flash/RAM usage on the nRF51822:
 
 | Resource | Budget | Used | Free |
 |---|---|---|---|
-| Flash (application region) | 125,952 B (123.0 KB) | 79,132 B (77.3 KB) | 46,820 B (45.7 KB, 37.2%) |
-| RAM (after SoftDevice reservation) | 21,504 B (21.0 KB) | 7,340 B (7.2 KB) | 14,164 B (13.8 KB, 65.9%) |
+| Flash (application region) | 125,952 B (123.0 KB) | 80,768 B (78.9 KB) | 45,184 B (44.1 KB, 35.9%) |
+| RAM (after SoftDevice reservation) | 21,504 B (21.0 KB) | 7,384 B (7.2 KB) | 14,120 B (13.8 KB, 65.7%) |
 
 RAM figure is static `.data`+`.bss` only - runtime stack/heap live in the same free space, not counted separately.
 
@@ -289,6 +299,7 @@ Source code size (firmware application C files and headers, without the Nordic S
 
 | Version | Lines | Files |
 |---|---|---|
+| v0.3.6 | about 12,300 | 78 |
 | v0.3.5 | about 11,900 | 78 |
 | v0.3.3 | about 11,200 | 75 |
 | v0.3.1 | about 10,700 | 73 |
@@ -303,11 +314,27 @@ Source code size (firmware application C files and headers, without the Nordic S
 | 2 | PIN code: lock access to the programming section on the display;<br>PIN to switch on the display (protects the bike from unauthorized use) - done as the SERVICE menu with a password (0.3.4) | `██████████` 100% |
 | 3 | Choice of the number of PAS levels in SW102 | `██████████` 100% |
 
-![SW102 settings menu tree (0.3.5)](screenshots/menu_tree.png)
+![SW102 settings menu tree (0.3.6)](screenshots/menu_tree.png)
 
 ## Changelog
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
+
+### 0.3.6 (2026-12-19)
+
+- New "Classic NORMAL/SPORT" setting in the SERVICE menu (OFF by default, OEM controllers only): switches between two ranges of the controller's assist levels, without reprogramming the controller. Hold UP + DOWN for 3 seconds to switch; N or S on the cockpit shows the active mode.
+  - 3 PAS: NORMAL uses levels 0, 1, 2, 3 and SPORT uses 0, 4, 5, 6.
+  - 5 PAS: the display shows 1-5. NORMAL uses levels 0, 1, 2, 3, 4 and SPORT uses 5, 6, 7, 8, 9. There is no PAS 0 in this mode.
+  - NORMAL/SPORT cannot be used together with USE RACE or PAS Number.
+- New "Power ON in STREET/NORMAL" setting in the SERVICE menu (OFF by default): the display always starts in STREET or NORMAL.
+- PAS Popup is now a submenu: PAS Popup YES / NO and PAS Popup Time 0.25, 0.5, 1, 1.5 or 2 seconds. The default is now YES, 1.5 s; the update switches it on once.
+- Trip reset now asks "Save TRIP and start new one" with YES / NO.
+- Factory reset now clears all values of the current trip.
+- The light setting is kept after a break in communication with the controller.
+- Speed readings above 100 km/h and current readings above 100 A are ignored.
+- New default settings: Wheel 29", PAS Type B, Capacity 700 Wh. Settings already saved on the display are kept. If you never changed anything in the menu, check the Wheel setting after the update.
+- Updating to 0.3.6 clears the password and the password settings in SERVICE (all OFF), like every firmware update.
+- After updating to 0.3.6, going back to an older version over Bluetooth is not possible (ST-Link only).
 
 ### 0.3.5 (2026-12-16)
 
