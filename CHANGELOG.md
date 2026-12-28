@@ -2,6 +2,18 @@
 
 Version history for the `SW102_BAF_X.Y.Z` firmware.
 
+## 0.3.8 (2026-12-28)
+
+- Trip History now keeps the last 50 trips (previously 10). Trips already saved on the display are kept.
+- EggSPEED 0.8.8 or newer can import all 50 trips; older app versions import the 10 newest.
+- Updating to 0.3.8 clears the password and the password settings in SERVICE (all OFF), like every firmware update.
+- After updating to 0.3.8, going back to an older version over Bluetooth is not possible (ST-Link only).
+
+## 0.3.7 (2026-12-28)
+
+- New "Smooth Power At Display" setting in the Cockpit menu (below Power unit, NO by default): the power or current value on the cockpit changes in smaller steps. Only the number on the display is smoothed; trip data, statistics and the values sent to EggSPEED are not changed.
+- With Classic NORMAL/SPORT, EggSPEED 0.8.7 or newer shows only the PAS levels of the active mode (0-3 or 1-5).
+
 ## 0.3.6 (2026-12-19)
 
 - New "Classic NORMAL/SPORT" setting in the SERVICE menu (OFF by default, OEM controllers only): switches between two ranges of the controller's assist levels, without reprogramming the controller. Hold UP + DOWN for 3 seconds to switch; N or S on the cockpit shows the active mode.
