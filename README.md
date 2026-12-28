@@ -315,7 +315,7 @@ Source code size (firmware application C files and headers, without the Nordic S
 | 2 | PIN code: lock access to the programming section on the display;<br>PIN to switch on the display (protects the bike from unauthorized use) - done as the SERVICE menu with a password (0.3.4) | `██████████` 100% |
 | 3 | Choice of the number of PAS levels in SW102 | `██████████` 100% |
 
-![SW102 settings menu tree (0.3.6)](screenshots/menu_tree.png)
+![SW102 settings menu tree (0.3.8)](screenshots/menu_tree.png)
 
 ## Changelog
 
