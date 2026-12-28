@@ -311,7 +311,7 @@ Source code size (firmware application C files and headers, without the Nordic S
 
 | # | Feature | Progress |
 |:-:|---|---|
-| 1 | Sync of TRIP and Trip History from SW102 to EggSPEED | `███████░░░` 70% |
+| 1 | Sync of TRIP and Trip History from SW102 to EggSPEED | `██████████` 100% |
 | 2 | PIN code: lock access to the programming section on the display;<br>PIN to switch on the display (protects the bike from unauthorized use) - done as the SERVICE menu with a password (0.3.4) | `██████████` 100% |
 | 3 | Choice of the number of PAS levels in SW102 | `██████████` 100% |
 
